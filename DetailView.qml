@@ -36,11 +36,6 @@ Item {
   readonly property color primaryTypeColor: (view.detail && view.detail.types.length)
     ? TypeColors.colorFor(view.detail.types[0]) : Color.accent
 
-  function capitalize(word) {
-    var text = String(word || "")
-    return text.length ? text.charAt(0).toUpperCase() + text.slice(1) : ""
-  }
-
   // Presentation-only: attaches a label and severity color to each
   // non-empty bucket from TypeMatchups.weaknesses, most dangerous first.
   function weaknessGroups(weaknesses) {

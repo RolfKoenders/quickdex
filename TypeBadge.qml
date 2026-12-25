@@ -9,7 +9,6 @@ Rectangle {
 
   required property string typeName
   property string family: Style.font.family
-  property real fontSize: Style.font.caption
   property bool clickable: false
 
   signal activated()
@@ -36,7 +35,7 @@ Rectangle {
     text: badge.typeName.length
       ? badge.typeName.charAt(0).toUpperCase() + badge.typeName.slice(1) : ""
     font.family: badge.family
-    font.pixelSize: badge.fontSize
+    font.pixelSize: Style.font.caption
     font.bold: true
   }
 }
