@@ -260,8 +260,7 @@ QtObject {
   // Fetches only the types not already cached, then merges and writes the
   // whole chart back at once — never a partial read-modify-write, which
   // could otherwise race two overlapping lookups and silently drop a key.
-  // onError is optional; existing callers that don't pass one keep their
-  // current behavior of just never calling onReady on a failed fetch.
+  // onError runs instead of onReady when any of the fetches failed.
   function ensureTypesLoaded(types, onReady, onError) {
     var missing = []
     for (var i = 0; i < types.length; i++) {
@@ -395,6 +394,9 @@ QtObject {
         root.writeDetailCache(slug, projected)
         root.downloadArtwork(slug, projected.spriteUrl)
         if (root.isShiny) root.downloadShinyArtwork(slug, projected.shinySpriteUrl)
+      }, function() {
+        if (slug !== root.pendingSlug) return
+        root.detailPhase = "error"
       })
     }, function(message) {
       if (slug !== root.pendingSlug) return
