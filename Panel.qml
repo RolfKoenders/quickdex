@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 import "Settings.js" as UserSettings
 
 // Bar button plus popup panel. Owns the keyboard cursor and search field;
@@ -135,7 +136,7 @@ Panel {
 
   readonly property string icon: String.fromCodePoint(0xF041D) // md-pokeball
 
-  readonly property color fg: bar ? bar.foreground : Color.foreground
+  readonly property color fg: bar ? bar.foreground : Commons.Color.foreground
   readonly property string family: bar ? bar.fontFamily : Style.font.family
   readonly property color dim: Qt.darker(fg, 1.4)
 
@@ -232,7 +233,7 @@ Panel {
           textFormat: Text.PlainText
           anchors.centerIn: parent
           text: "\u2699\uFE0E"
-          color: root.showSettings ? Color.accent : root.dim
+          color: root.showSettings ? Commons.Color.accent : root.dim
           font.family: root.family
           font.pixelSize: Style.font.heading
         }
