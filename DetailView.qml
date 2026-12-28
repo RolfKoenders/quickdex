@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 import "TypeColors.js" as TypeColors
 
 // Stat/type/ability/weakness content for whichever Pokemon is currently
@@ -24,7 +25,7 @@ Item {
     ? evolutionChain.path.length > 1
     : (evolutionChain.from || evolutionChain.to.length)))
 
-  readonly property color fg: bar ? bar.foreground : Color.foreground
+  readonly property color fg: bar ? bar.foreground : Commons.Color.foreground
   readonly property string family: bar ? bar.fontFamily : Style.font.family
   readonly property color dim: Qt.darker(fg, 1.4)
 
@@ -34,7 +35,7 @@ Item {
   readonly property real statMax: 255
 
   readonly property color primaryTypeColor: (view.detail && view.detail.types.length)
-    ? TypeColors.colorFor(view.detail.types[0]) : Color.accent
+    ? TypeColors.colorFor(view.detail.types[0]) : Commons.Color.accent
 
   // Presentation-only: attaches a label and severity color to each
   // non-empty bucket from TypeMatchups.weaknesses, most dangerous first.
@@ -172,7 +173,7 @@ Item {
               readonly property bool favorited: (view.dex && view.detail)
                 ? view.dex.isFavoriteSlug(view.dex.expandedSlug) : false
               text: favorited ? "★" : "☆"
-              color: favorited ? Color.accent : view.dim
+              color: favorited ? Commons.Color.accent : view.dim
               font.family: view.family
               font.pixelSize: Style.font.heading
 
@@ -434,7 +435,7 @@ Item {
                 width: parent.width * Math.min(1, modelData.value / view.statMax)
                 height: parent.height
                 radius: height / 2
-                color: Color.accent
+                color: Commons.Color.accent
               }
             }
           }

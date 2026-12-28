@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 import "Keybind.js" as Keybind
 
 // Settings surface swapped in for the search UI by the cogwheel. Shows the
@@ -12,7 +13,7 @@ Column {
   property var dex: null
   property QtObject bar: null
 
-  readonly property color fg: bar ? bar.foreground : Color.foreground
+  readonly property color fg: bar ? bar.foreground : Commons.Color.foreground
   readonly property string family: bar ? bar.fontFamily : Style.font.family
   readonly property color dim: Qt.darker(fg, 1.4)
 

@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 import "PokeApi.js" as PokeApi
 
 // One node in an evolution chain strip: sprite, name, and an optional
@@ -16,11 +17,11 @@ Item {
   property int spriteId: 0
   property string condition: ""
   property bool accent: false
-  property color accentColor: Color.accent
+  property color accentColor: Commons.Color.accent
   property bool clickable: false
   property bool showArrow: false
 
-  property color fg: Color.foreground
+  property color fg: Commons.Color.foreground
   property string family: Style.font.family
   readonly property color dim: Qt.darker(fg, 1.4)
 

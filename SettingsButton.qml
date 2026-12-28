@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 // A small pill button for the settings view. With needsConfirm, the first
 // click only arms it (label swaps to confirmLabel, reverting after a few
@@ -11,7 +12,7 @@ Rectangle {
   property string confirmLabel: "Click again to confirm"
   property bool needsConfirm: false
   property bool selected: false
-  property color fg: Color.foreground
+  property color fg: Commons.Color.foreground
   property string family: Style.font.family
 
   property bool armed: false
@@ -23,9 +24,9 @@ Rectangle {
   implicitHeight: caption.implicitHeight + Style.spacing.sm * 2
 
   color: button.selected
-    ? Qt.rgba(Color.accent.r, Color.accent.g, Color.accent.b, 0.16)
+    ? Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.16)
     : Qt.rgba(button.fg.r, button.fg.g, button.fg.b, mouse.containsMouse ? 0.12 : 0.06)
-  border.color: (button.selected || button.armed) ? Color.accent : "transparent"
+  border.color: (button.selected || button.armed) ? Commons.Color.accent : "transparent"
   border.width: 1
 
   onVisibleChanged: if (!visible) armed = false

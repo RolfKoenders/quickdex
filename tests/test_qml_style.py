@@ -73,6 +73,18 @@ for path in QML_FILES:
               "%s:%d uses Color.muted; dim the bar foreground instead"
               % (rel(path), number))
 
+print("the Color singleton is always qualified")
+for path in QML_FILES:
+    source = open(path, encoding="utf-8").read()
+    # Qt 6.12 ships its own QtQuick Color type, which shadows a bare `Color`.
+    for number, text in enumerate(source.splitlines(), start=1):
+        check(re.search(r"(?<![\w.])Color\.", text) is None,
+              "%s:%d uses bare Color; write Commons.Color"
+              % (rel(path), number))
+    if "Commons.Color." in source:
+        check(re.search(r"(?m)^import qs\.Commons as Commons$", source) is not None,
+              "%s uses Commons.Color without `import qs.Commons as Commons`" % rel(path))
+
 print("a padded BorderSurface actually applies its insets")
 for path in QML_FILES:
     source = open(path, encoding="utf-8").read()

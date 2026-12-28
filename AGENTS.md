@@ -92,7 +92,9 @@ or `Panel.qml`.
 - Validate external JSON shapes before indexing or rendering them
   (`CacheValidation.js`). PokeAPI is trusted but its schema can still
   return nulls/missing fields the caching layer must not choke on.
-- Use `Style` and `Color` tokens in QML, never hardcoded colors. Every
+- Use `Style` and `Commons.Color` tokens in QML, never hardcoded colors.
+  `Color` must be qualified (`import qs.Commons as Commons`), because Qt
+  6.12 has its own `Color` type that shadows the bare name. Every
   `Text` must set `textFormat: Text.PlainText` and an explicit
   `font.family`, enforced by `tests/test_qml_style.py`.
 - Every fetch/cache callback that can race a newer user action (selecting
