@@ -59,7 +59,7 @@ omarchy restart shell
   actions. `SettingsView` only renders and calls into `Dex`.
 - `TypeMatchups.js`, `IndexSearch.js`, `PokemonDetail.js`,
   `CacheValidation.js`, `Recents.js`, `Evolution.js`, `Shiny.js`,
-  `Favorites.js`, `Settings.js`, `Keybind.js`: pure `.pragma library` modules, no QML types, no
+  `Favorites.js`, `Settings.js`, `Keybind.js`, `CacheClear.js`: pure `.pragma library` modules, no QML types, no
   side effects, no Node-only APIs. Each is directly unit-tested by
   loading it under plain Node after stripping the pragma line (see
   `tests/test_*.js`). Prefer extending these over adding logic to
@@ -110,6 +110,9 @@ or `Panel.qml`.
 - Use argument arrays for `Process`; do not introduce shell interpolation
   for URLs or paths (the artwork-download `curl` call in `Dex.qml` is the
   one place this matters).
+- Never delete by absolute path. `CacheClear.js` enters the cache directory,
+  checks that no symlink led it elsewhere, and only then removes the
+  plugin's own files by relative name.
 
 ## Verification
 
@@ -127,6 +130,7 @@ node tests/test_shiny.js
 node tests/test_favorites.js
 node tests/test_settings.js
 node tests/test_keybind.js
+node tests/test_cache_clear.js
 python3 tests/test_qml_style.py
 ```
 

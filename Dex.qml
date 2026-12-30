@@ -5,6 +5,7 @@ import "IndexSearch.js" as IndexSearch
 import "PokemonDetail.js" as PokemonDetail
 import "TypeMatchups.js" as TypeMatchups
 import "CacheValidation.js" as CacheValidation
+import "CacheClear.js" as CacheClear
 import "PokeApi.js" as PokeApi
 import "Recents.js" as Recents
 import "Evolution.js" as Evolution
@@ -18,8 +19,10 @@ QtObject {
   id: root
 
   readonly property string home: Quickshell.env("HOME")
-  readonly property string dataDir: home + "/.config/omarchy/quickdex"
-  readonly property string cacheDir: dataDir + "/cache"
+  readonly property string relativeDataDir: ".config/omarchy/quickdex"
+  readonly property string relativeCacheDir: relativeDataDir + "/cache"
+  readonly property string dataDir: home + "/" + relativeDataDir
+  readonly property string cacheDir: home + "/" + relativeCacheDir
   readonly property string indexPath: cacheDir + "/index.json"
   readonly property string typesPath: cacheDir + "/types.json"
   readonly property string recentsPath: cacheDir + "/recents.json"
@@ -541,21 +544,28 @@ QtObject {
 
   // Drops every cached fetch (index, type chart, per-Pokemon detail, artwork,
   // evolution chains) but keeps recents, favorites and settings, then
-  // rebuilds the directories and refetches the index so search recovers.
+  // rebuilds the directories and refetches the index so search recovers. If
+  // nothing could be cleared, what is in memory stays and the UI says why.
   function clearCache() {
     if (root.clearCacheProcess.running || root.recreateCacheDirProcess.running) return
+    root.clearCacheError = ""
     root.collapse()
     root.clearBrowseType()
-    root.typeChart = ({})
-    root.cachedEntries = []
-    root.indexPhase = "loading"
     root.clearCacheProcess.running = true
   }
 
+  property string clearCacheError: ""
+
   property Process clearCacheProcess: Process {
-    command: ["rm", "-rf", root.indexPath, root.typesPath,
-              root.cacheDir + "/pokemon", root.evolutionCacheDir]
-    onExited: root.recreateCacheDirProcess.running = true
+    command: CacheClear.command(root.home, root.relativeCacheDir)
+    onExited: function(exitCode) {
+      root.clearCacheError = CacheClear.errorMessage(exitCode)
+      if (exitCode !== 0) return
+      root.typeChart = ({})
+      root.cachedEntries = []
+      root.indexPhase = "loading"
+      root.recreateCacheDirProcess.running = true
+    }
   }
 
   property Process recreateCacheDirProcess: Process {
