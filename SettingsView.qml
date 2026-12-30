@@ -133,6 +133,17 @@ Column {
 
   Text {
     textFormat: Text.PlainText
+    visible: text !== ""
+    width: parent.width
+    text: view.dex ? view.dex.clearCacheError : ""
+    wrapMode: Text.WordWrap
+    color: view.fg
+    font.family: view.family
+    font.pixelSize: Style.font.bodySmall
+  }
+
+  Text {
+    textFormat: Text.PlainText
     width: parent.width
     text: "Cached data is downloaded again the next time you look a Pokémon up. "
       + "Recents, favorites and these settings are kept."

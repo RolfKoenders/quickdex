@@ -32,6 +32,7 @@ jobs:
           node tests/test_settings.js
           node tests/test_shiny.js
           node tests/test_keybind.js
+          node tests/test_cache_clear.js
 
       - name: QML house style (fonts, palette, text format)
         run: python3 tests/test_qml_style.py
